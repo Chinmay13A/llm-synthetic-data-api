@@ -117,6 +117,22 @@ Redis does not run natively on Windows. Options:
 
 Check it is running with `redis-cli ping` (expects `PONG`).
 
+## Run with Docker Compose
+
+Needs only Docker: no local Java, Maven or Redis.
+
+1. Copy `.env.example` to `.env` and add your `GROQ_API_KEY`.
+2. Build and start the app and Redis:
+
+```bash
+docker compose up --build
+```
+
+The API is on **http://localhost:8000**. The app starts after Redis passes its health check.
+
+- Stop: `docker compose down` (rate-limit counters are kept; add `-v` to delete them).
+- Inspect the counters: `docker compose exec redis redis-cli keys "rl:*"`
+
 ## Run
 
 ```bash
